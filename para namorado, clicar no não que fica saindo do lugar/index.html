@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Do you wanna go out with me?</title>
+  <link href="https://fonts.googleapis.com/css2?family=Indie+Flower&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #ffeef2;
+      font-family: 'Indie Flower', cursive;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .card {
+      background-color: #fff0f5;
+      border: 2px solid #ffb6c1;
+      border-radius: 20px;
+      padding: 30px;
+      text-align: center;
+      width: 320px;
+      box-shadow: 0 0 15px rgba(255, 182, 193, 0.5);
+      position: relative;
+      overflow: hidden;
+    }
+
+    h1 {
+      color: #ff6b81;
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      position: relative;
+      margin-top: 20px;
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 25px;
+      font-size: 18px;
+      cursor: pointer;
+      color: white;
+      font-weight: bold;
+      transition: 0.3s;
+      position: relative;
+    }
+
+    #yes {
+      background-color: #ff6b81;
+    }
+
+    #yes:hover {
+      background-color: #ff8fa3;
+    }
+
+    #no {
+      background-color: #ff6b81;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .result h1 {
+      color: #ff6b81;
+      font-size: 30px;
+    }
+
+    /* Faz o Tenor ocupar só o espaço necessário */
+    .tenor-gif-embed {
+      max-width: 220px;
+      margin: 0 auto 10px;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="mainCard">
+    <h1> vc é meu, né? vc só me ama, né? sim ou não? </h1>
+
+    <!-- GIF do Tenor -->
+    <div class="tenor-gif-embed" data-postid="5239293062494913344" data-share-method="host" data-aspect-ratio="1.18571" data-width="100%">
+      <a href="https://tenor.com/view/gatto-blucat-love-i-love-you-hug-happy-gif-5239293062494913344">Gatto Blucat Love Sticker</a>
+      from <a href="https://tenor.com/search/gatto+blucat-stickers">Gatto Blucat Stickers</a>
+    </div>
+    <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+
+    <div class="buttons">
+      <button id="yes">Yes</button>
+      <button id="no">No</button>
+    </div>
+  </div>
+
+  <div class="card hidden result" id="resultCard">
+    <h1> acho bom mesmo, vc é so meu </h1>
+    <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" class="gif" alt="hug gif">
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const mainCard = document.getElementById("mainCard");
+    const resultCard = document.getElementById("resultCard");
+
+    // Posição inicial do botão "Não"
+    let offsetX = 0;
+    let offsetY = 0;
+
+    noBtn.addEventListener("mouseover", () => {
+      // Gera pequenos deslocamentos aleatórios
+      const moveX = (Math.random() - 0.5) * 150; // máximo 50px pra cada lado
+      const moveY = (Math.random() - 0.5) * 100;  // máximo 30px pra cima/baixo
+      
+      offsetX += moveX;
+      offsetY += moveY;
+
+      // Limita o movimento dentro do card
+      offsetX = Math.max(-150, Math.min(150, offsetX));
+      offsetY = Math.max(-100, Math.min(100, offsetY));
+
+      noBtn.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
+    });
+
+    yesBtn.addEventListener("click", () => {
+      mainCard.classList.add("hidden");
+      resultCard.classList.remove("hidden");
+    });
+  </script>
+
+</body>
+</html>
+
+
+
+
